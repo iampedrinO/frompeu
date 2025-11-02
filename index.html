@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para o amor da minha vida 💙</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+
+<body>
+  <!-- Cabeçalho -->
+  <header class="text-center py-6">
+    <h1 class="text-4xl font-bold">Para o amor da minha vida 💙</h1>
+    <p class="text-lg mt-2">Cada momento ao seu lado é inesquecível</p>
+  </header>
+
+  <!-- Galeria de fotos (Desktop) -->
+  <main class="hidden md:grid p-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 max-w-6xl mx-auto">
+    <div class="card-foto"><img src="fotos/foto1.heic" class="w-full h-64 object-cover" /></div>
+    <div class="card-foto"><img src="fotos/foto2.heic" class="w-full h-64 object-cover" /></div>
+    <div class="card-foto"><img src="fotos/foto3.heic" class="w-full h-64 object-cover" /></div>
+    <div class="card-foto"><img src="fotos/foto4.heic" class="w-full h-64 object-cover" /></div>
+    <div class="card-foto"><img src="fotos/foto5.heic" class="w-full h-64 object-cover" /></div>
+    <div class="card-foto"><img src="fotos/foto6.heic" class="w-full h-64 object-cover" /></div>
+    <div class="card-foto"><img src="fotos/foto7.heic" class="w-full h-64 object-cover" /></div>
+    <div class="card-foto"><img src="fotos/foto8.heic" class="w-full h-64 object-cover" /></div>
+  </main>
+
+  <!-- Carrossel (Celular) -->
+  <div class="swiper md:hidden w-full max-w-sm mx-auto my-6">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide"><img src="fotos/foto1.heic" class="w-full h-80 object-cover rounded-lg" /></div>
+      <div class="swiper-slide"><img src="fotos/foto2.heic" class="w-full h-80 object-cover rounded-lg" /></div>
+      <div class="swiper-slide"><img src="fotos/foto3.heic" class="w-full h-80 object-cover rounded-lg" /></div>
+      <div class="swiper-slide"><img src="fotos/foto4.heic" class="w-full h-80 object-cover rounded-lg" /></div>
+      <div class="swiper-slide"><img src="fotos/foto5.heic" class="w-full h-80 object-cover rounded-lg" /></div>
+      <div class="swiper-slide"><img src="fotos/foto6.heic" class="w-full h-80 object-cover rounded-lg" /></div>
+      <div class="swiper-slide"><img src="fotos/foto7.heic" class="w-full h-80 object-cover rounded-lg" /></div>
+      <div class="swiper-slide"><img src="fotos/foto8.heic" class="w-full h-80 object-cover rounded-lg" /></div>
+    </div>
+    <div class="swiper-pagination"></div>
+  </div>
+
+  <!-- Contador e botão -->
+  <div class="flex flex-col items-center mt-10 mb-10">
+    <button id="surpriseBtn" class="bg-gradient-to-r from-pink-500 to-purple-500 hover:scale-105 text-white font-bold py-3 px-6 rounded-full shadow-lg transition duration-300">
+      Não clique aqui 💖
+    </button>
+
+    <div class="mt-6 animate-bounce text-5xl">💖</div>
+    <p class="mt-2 italic">Eu te amo há...</p>
+    <div id="contador" class="mt-2 italic">Carregando...</div>
+
+    <div id="message" class="mt-8 hidden text-center text-xl max-w-md bg-white text-purple-800 p-6 rounded-xl shadow-lg">
+      Você é a melhor parte da minha vida, e sem você tudo perde o brilho. Eu te amo, bobona!
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    // Carrossel (Swiper)
+    const swiper = new Swiper('.swiper', {
+      loop: true,
+      pagination: { el: '.swiper-pagination' },
+      autoplay: { delay: 2500, disableOnInteraction: false },
+    });
+
+    // Corações flutuantes
+    function criarCoracao() {
+      const coracao = document.createElement("div");
+      coracao.classList.add("heart");
+      coracao.textContent = "💖";
+      coracao.style.left = Math.random() * 100 + "vw";
+      coracao.style.fontSize = Math.random() * 20 + 10 + "px";
+      const duracao = Math.random() * 3 + 2;
+      coracao.style.animationDuration = duracao + "s";
+      document.body.appendChild(coracao);
+      setTimeout(() => coracao.remove(), duracao * 1000);
+    }
+    setInterval(criarCoracao, 300);
+
+    // Botão surpresa
+    const btn = document.getElementById("surpriseBtn");
+    const msg = document.getElementById("message");
+    btn.addEventListener("click", () => msg.classList.toggle("hidden"));
+
+    // Contador de tempo
+    const dataInicio = new Date("2024-12-25T00:00:00");
+    function atualizarContador() {
+      const agora = new Date();
+      const diferenca = agora - dataInicio;
+      const segundosTotais = Math.floor(diferenca / 1000);
+      const minutosTotais = Math.floor(segundosTotais / 60);
+      const horasTotais = Math.floor(minutosTotais / 60);
+      const diasTotais = Math.floor(horasTotais / 24);
+      const anos = Math.floor(diasTotais / 365);
+      const meses = Math.floor((diasTotais % 365) / 30);
+      const dias = diasTotais - anos * 365 - meses * 30;
+      const horas = horasTotais % 24;
+      const minutos = minutosTotais % 60;
+      const segundos = segundosTotais % 60;
+
+      let texto = "";
+      if (anos > 0) texto += `${anos} ano${anos > 1 ? "s" : ""}, `;
+      if (meses > 0) texto += `${meses} mês${meses > 1 ? "es" : ""}, `;
+      texto += `${dias} dia${dias > 1 ? "s" : ""}, `;
+      texto += `${horas} hora${horas !== 1 ? "s" : ""}, `;
+      texto += `${minutos} minuto${minutos !== 1 ? "s" : ""} e `;
+      texto += `${segundos} segundo${segundos !== 1 ? "s" : ""}`;
+      document.getElementById("contador").textContent = texto;
+    }
+    atualizarContador();
+    setInterval(atualizarContador, 1000);
+  </script>
+</body>
+</html>

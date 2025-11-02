@@ -1,0 +1,145 @@
+body {
+  background: linear-gradient(to bottom right, #000000, #4b000f);
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.heart {
+  position: fixed;
+  font-size: 30px;
+  color: red;
+  animation: floatHearts 5s linear forwards;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@keyframes floatHearts {
+  0% {
+    transform: translateY(100vh) scale(0.5);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+.card-foto {
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  background-color: white;
+}
+
+.card-foto:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Swiper (carrossel mobile) */
+.swiper {
+  width: 100%;
+  height: auto;
+}
+.swiper-slide {
+  display: flex;
+  justify-content: center;
+}
+.swiper-pagination-bullet {
+  background: white;
+  opacity: 0.7;
+}
+.swiper-pagination-bullet-active {
+  background: #ff69b4;
+  opacity: 1;
+}
+
+/* Ajuste do carrossel no celular */
+@media (max-width: 768px) {
+  .swiper-slide img {
+    height: 90vh; /* altura quase total da tela */
+    width: 100%;
+    object-fit: cover;
+    border-radius: 1rem;
+  }
+
+  .swiper {
+    max-width: 100%;
+  }
+}
+
+#surpriseBtn {
+  border: 3px solid #4b000f; /* cor vinho igual ao fundo */
+  background: linear-gradient(to right, #4b000f, #4b000f);
+  transition: all 0.3s ease;
+}
+
+/* Efeito hover */
+#surpriseBtn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+}
+
+/* Mensagem surpresa com fundo igual ao body */
+#message {
+  background: linear-gradient(to bottom right, #000000, #4b000f); /* igual ao body */
+  color: #ffb6c1; /* texto rosa claro, para destacar no fundo escuro */
+  border: 2px solid #4b000f;
+  box-shadow: 0 0 15px rgba(255, 105, 180, 0.3);
+  transition: all 0.4s ease;
+}
+
+/* Efeito hover (opcional, para destacar quando o mouse passa por cima) */
+#message:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 25px rgba(255, 182, 193, 0.5);
+}
+
+/* Contador delicado e marcante */
+#contador {
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: center;
+  margin-top: 0.5rem;
+
+  /* Gradiente suave em tons de rosa e vinho */
+  background: linear-gradient(270deg, #ff99cc, #ff4b8b, #b30059);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: contadorGradient 10s ease infinite, contadorPulse 4s ease-in-out infinite;
+  transition: transform 0.3s ease;
+}
+
+/* Gradiente bem suave e lento */
+@keyframes contadorGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Efeito de “respiração” sutil */
+@keyframes contadorPulse {
+  0%, 100% {
+    transform: scale(1);
+    text-shadow: 0 0 4px rgba(255, 182, 193, 0.2);
+  }
+  50% {
+    transform: scale(1.03);
+    text-shadow: 0 0 10px rgba(255, 105, 180, 0.3);
+  }
+}
+
+
